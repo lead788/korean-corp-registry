@@ -180,7 +180,6 @@ Claude·Cursor 같은 MCP 클라이언트에서는 [`apick-mcp`](https://www.npm
 
 | 패키지 | npm | GitHub |
 | --- | --- | --- |
-| korean-biz-status | [npm](https://www.npmjs.com/package/korean-biz-status) | [GitHub](https://github.com/lead788/korean-biz-status) |
 | korean-realestate-registry | [npm](https://www.npmjs.com/package/korean-realestate-registry) | [GitHub](https://github.com/lead788/korean-realestate-registry) |
 
 ## 링크
