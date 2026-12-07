@@ -24,10 +24,10 @@ function getRegistryResult(input, options) {
 }
 
 /** 접수한 작업이 끝날 때까지 기다린 뒤 결과를 돌려줍니다. */
-function waitForResult(jobId, options) {
+function waitForResult(id, options) {
 	const opts = options || {};
 	return pollUntilDone(function () {
-		return getRegistryResult({ job_id: jobId, format: opts.format }, opts);
+		return getRegistryResult({ job_id: id, format: opts.format }, opts);
 	}, opts);
 }
 
@@ -38,7 +38,7 @@ function createClient(defaults) {
 		searchCorporateRegistry: bind(searchCorporateRegistry),
 		requestCorporateRegistry: bind(requestCorporateRegistry),
 		getRegistryResult: bind(getRegistryResult),
-		waitForResult: function (jobId, options) { return waitForResult(jobId, Object.assign({}, base, options)); },
+		waitForResult: function (id, options) { return waitForResult(id, Object.assign({}, base, options)); },
 	};
 }
 

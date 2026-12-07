@@ -56,13 +56,13 @@ export interface GetRegistryResultInput {
 /** 법인등기 결과 조회 */
 export function getRegistryResult(input: GetRegistryResultInput, options?: ApickOptions): Promise<ApickPdfResult | ApickWaiting | ApickResponse>;
 
-export function waitForResult(jobId: string, options?: PollOptions): Promise<ApickPdfResult | ApickResponse>;
+export function waitForResult(id: string, options?: PollOptions): Promise<ApickPdfResult | ApickResponse>;
 
 export interface ApickClient {
 	searchCorporateRegistry(input: SearchCorporateRegistryInput, options?: ApickOptions): Promise<ApickResponse>;
 	requestCorporateRegistry(input: RequestCorporateRegistryInput, options?: ApickOptions): Promise<ApickResponse>;
 	getRegistryResult(input: GetRegistryResultInput, options?: ApickOptions): Promise<ApickPdfResult | ApickWaiting | ApickResponse>;
-	waitForResult(jobId: string, options?: PollOptions): Promise<ApickPdfResult | ApickResponse>;
+	waitForResult(id: string, options?: PollOptions): Promise<ApickPdfResult | ApickResponse>;
 }
 export function createClient(defaults?: ApickOptions): ApickClient;
 declare const main: typeof searchCorporateRegistry;

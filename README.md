@@ -36,7 +36,7 @@ await searchCorporateRegistry({ corp_reg_no: 'sample-corp_reg_no' }, { test: tru
 | `searchCorporateRegistry()` | 법인등기 검색 | 40P |
 | `requestCorporateRegistry()` | 법인등기 열람·발급 접수 | 1300P |
 | `getRegistryResult()` | 법인등기 결과 조회 | 개발가이드 참고 |
-| `waitForResult(jobId)` | 접수한 작업이 끝날 때까지 기다려 결과를 돌려줍니다 | - |
+| `waitForResult(id)` | 접수한 작업이 끝날 때까지 기다려 결과를 돌려줍니다 | - |
 
 요금은 실제 호출 기준으로 차감되며 오류 응답은 차감되지 않습니다. 자세한 단가와 규칙은 개발가이드를 확인하세요.
 
@@ -76,12 +76,12 @@ await searchCorporateRegistry({ corp_reg_no: 'sample-corp_reg_no' }, { test: tru
 - `test` — `true` 이면 요금 없는 고정 응답으로 호출합니다.
 - 실패하면 `ApickError`(`status`, `code`, `message`, `response`)를 던집니다.
 
-## 접수형 작업 기다리기
+## 접수형 작업 기다리기 — `waitForResult`
 
 ```js
-const { searchCorporateRegistry, waitForResult } = require('korean-corp-registry');
-const accepted = await searchCorporateRegistry({ corp_reg_no: 'sample-corp_reg_no' });
-const pdf = await waitForResult(accepted.data.job_id); // { buffer, contentType }
+const { requestCorporateRegistry, waitForResult } = require('korean-corp-registry');
+const accepted = await requestCorporateRegistry({ corp_reg_no: 'sample-corp_reg_no' });
+const result = await waitForResult(accepted.data.job_id);
 ```
 
 ## AI 에이전트로 쓰기

@@ -76,10 +76,10 @@ test("인증키가 없으면 호출 전에 실패한다", async function () {
 	} finally { if (saved) process.env.APICK_API_KEY = saved; }
 });
 
-test("waitForResult 는 처리 중(202)이면 반복해서 조회한다", async function () {
+test("waitForResult 는 처리 중이면 반복해서 조회한다", async function () {
 	const s = await serve(function (req, res, n) { if (n < 2) { res.statusCode = 202; res.setHeader("content-type", "application/json"); res.end(JSON.stringify({ data: { status: "waiting" } })); } else { ok(res); } });
 	try {
-		const result = await lib.waitForResult("JOB1", { apiKey: "KEY", baseUrl: s.base, intervalMs: 5 });
+		const result = await lib.waitForResult("ID1", { apiKey: "KEY", baseUrl: s.base, intervalMs: 5 });
 		assert.strictEqual(result.api.success, true);
 		assert.strictEqual(s.seen.length, 2);
 	} finally { s.server.close(); }

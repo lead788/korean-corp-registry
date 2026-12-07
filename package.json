@@ -1,6 +1,6 @@
 {
   "name": "korean-corp-registry",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "법인등기부등본을 검색하고 열람·발급(PDF)하는 Node.js 라이브러리 | Search Korean corporate registry records and request viewing or issuance as PDF.",
   "keywords": [
     "korean",
