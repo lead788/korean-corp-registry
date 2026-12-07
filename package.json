@@ -1,0 +1,54 @@
+{
+  "name": "korean-corp-registry",
+  "version": "1.0.0",
+  "description": "법인등기부등본을 검색하고 열람·발급(PDF)하는 Node.js 라이브러리 | Search Korean corporate registry records and request viewing or issuance as PDF.",
+  "keywords": [
+    "korean",
+    "korea",
+    "corporate-registry",
+    "company-registry",
+    "business-registry",
+    "registry-certificate",
+    "pdf",
+    "apick",
+    "법인등기부등본",
+    "법인등기",
+    "등기부등본발급",
+    "등기열람",
+    "법인등기발급"
+  ],
+  "license": "MIT",
+  "author": "APICK (https://apick.app)",
+  "homepage": "https://apick.app/dev_guide/registry_corporate_search?utm_source=npm&utm_medium=lib&utm_campaign=korean-corp-registry",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lead788/korean-corp-registry.git"
+  },
+  "bugs": {
+    "url": "https://github.com/lead788/korean-corp-registry/issues"
+  },
+  "main": "./src/index.cjs",
+  "module": "./src/index.mjs",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.mjs",
+      "require": "./src/index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "sideEffects": false
+}

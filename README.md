@@ -1,0 +1,120 @@
+# korean-corp-registry — 법인등기부등본 검색·열람·발급 (Korean corporate registry search and issuance)
+
+[![npm](https://img.shields.io/npm/v/korean-corp-registry.svg)](https://www.npmjs.com/package/korean-corp-registry) [![license](https://img.shields.io/npm/l/korean-corp-registry.svg)](LICENSE)
+
+**법인등기부등본을 검색하고 열람·발급(PDF)하는 Node.js 라이브러리.** Search Korean corporate registry records and request viewing or issuance as PDF.
+
+의존성 없음 · Node.js 18+ · TypeScript 타입 포함 · ESM/CommonJS 지원
+
+## 30초 시작
+
+```bash
+npm install korean-corp-registry
+```
+
+```js
+const { searchCorporateRegistry } = require('korean-corp-registry');
+
+// 인증키는 APICK_API_KEY 환경변수 또는 { apiKey } 옵션으로 전달합니다.
+const result = await searchCorporateRegistry({ corp_reg_no: 'sample-corp_reg_no' });
+console.log(result.data);
+```
+
+## 먼저 요금 없이 체험하기
+
+1. [에이픽](https://apick.app/?utm_source=github&utm_medium=lib&utm_campaign=korean-corp-registry)에 가입하고 인증키를 발급받습니다. 가입하면 무료 포인트가 지급됩니다.
+2. `{ test: true }` 옵션을 주면 요금이 차감되지 않는 고정 응답으로 연동을 확인할 수 있습니다. 응답 값은 형식 확인용 예시이며 실제 조회 결과가 아닙니다.
+
+```js
+await searchCorporateRegistry({ corp_reg_no: 'sample-corp_reg_no' }, { test: true });
+```
+
+## 제공 함수
+
+| 함수 | 설명 | 판매가 |
+| --- | --- | --- |
+| `searchCorporateRegistry()` | 법인등기 검색 | 40P |
+| `requestCorporateRegistry()` | 법인등기 열람·발급 접수 | 1300P |
+| `getRegistryResult()` | 법인등기 결과 조회 | 개발가이드 참고 |
+| `waitForResult(jobId)` | 접수한 작업이 끝날 때까지 기다려 결과를 돌려줍니다 | - |
+
+요금은 실제 호출 기준으로 차감되며 오류 응답은 차감되지 않습니다. 자세한 단가와 규칙은 개발가이드를 확인하세요.
+
+### `searchCorporateRegistry(input, options?)` — 법인등기 검색
+
+| 파라미터 | 타입 | 필수 | 설명 |
+| --- | --- | --- | --- |
+| `corp_reg_no` | string | 조건부 | 법인등록번호 13자리입니다. 하이픈(`110111-0000001`)을 넣어도 숫자만 남겨 처리합니다. 숫자가 13자리가 아니면 실패합니다. 예: `1100000000001` |
+| `biz_no` | string | 조건부 | 사업자등록번호 10자리입니다. `corp_reg_no`를 모를 때 씁니다. 하이픈은 지우고 읽으며 숫자가 10자리가 아니면 실패합니다. 예: `1230000000` |
+| `items` | object[] | 조건부 | 법인 여러 곳을 한 번에 조회하는 배열입니다(최대 50건). 각 항목은 `{"corp_reg_no":"…"}` 또는 `{"biz_no":"…"}` 모양입니다. `items`를 보내면 단건 번호는 쓰지 않습니다. 응답은 `data.items[]`에 항목별 결과가 순서대로 옵니다. 과금은 항목 건수만큼(P × 건수) 차감됩니다. |
+
+### `requestCorporateRegistry(input, options?)` — 법인등기 열람·발급 접수
+
+| 파라미터 | 타입 | 필수 | 설명 |
+| --- | --- | --- | --- |
+| `corp_reg_no` | string | 조건부 | 법인등록번호 13자리입니다. 하이픈은 넣어도 지워집니다. |
+| `biz_no` | string | 조건부 | 사업자등록번호 10자리입니다. `corp_reg_no`가 없을 때 씁니다. |
+| `index` | integer | 선택 | 법인 검색 결과 행 번호(1~20)입니다. 기본 1. |
+| `usage` | string | 선택 | `view`(열람) / `issue`(발급). 기본 `view`. |
+| `include_cancelled` | boolean | 선택 | 말소사항 포함 여부입니다. 기본 `true`. |
+| `idempotency_key` | string | 선택 | 같은 요청을 두 번 발급·과금하지 않도록 막는 키(8~128자)입니다. 다시 보낼 때 같은 값을 쓰면 추가 과금 없이 기존 작업의 PDF를 돌려줍니다. 생략해도 같은 요청을 다시 보내면 기존 작업을 그대로 돌려주며, 새로 발급받으려면 새 키를 보내세요. `biz_no`로 접수할 때는 재전송을 자동으로 알아보지 못하므로 같은 키를 유지하는 것이 안전합니다. |
+
+### `getRegistryResult(input, options?)` — 법인등기 결과 조회
+
+| 파라미터 | 타입 | 필수 | 설명 |
+| --- | --- | --- | --- |
+| `job_id` | string | 필수 | 접수 응답의 job_id 입니다. |
+| `format` | string | 선택 | pdf(기본) 또는 json 입니다. |
+
+## 옵션
+
+```js
+{ apiKey, test, baseUrl, timeoutMs }
+```
+
+- `apiKey` — 생략하면 `APICK_API_KEY` 환경변수를 사용합니다.
+- `test` — `true` 이면 요금 없는 고정 응답으로 호출합니다.
+- 실패하면 `ApickError`(`status`, `code`, `message`, `response`)를 던집니다.
+
+## 접수형 작업 기다리기
+
+```js
+const { searchCorporateRegistry, waitForResult } = require('korean-corp-registry');
+const accepted = await searchCorporateRegistry({ corp_reg_no: 'sample-corp_reg_no' });
+const pdf = await waitForResult(accepted.data.job_id); // { buffer, contentType }
+```
+
+## AI 에이전트로 쓰기
+
+Claude·Cursor 같은 MCP 클라이언트에서는 [`apick-mcp`](https://www.npmjs.com/package/apick-mcp)로 에이픽 도구를 바로 쓸 수 있습니다.
+
+## 자주 묻는 질문
+
+**열람과 발급의 차이는 무엇인가요?**
+
+접수할 때 index 로 열람 또는 발급을 고르며, 결과는 PDF 로 받습니다.
+
+**결과는 어떻게 받나요?**
+
+접수 후 job_id 로 결과를 조회합니다. waitForResult() 가 처리 완료까지 기다립니다.
+
+**실패하면 어떻게 되나요?**
+
+실패한 접수는 결과 조회 시 안내에 따라 처리됩니다. 자세한 규칙은 개발가이드를 확인하세요.
+
+## 함께 쓰는 라이브러리
+
+| 패키지 | npm | GitHub |
+| --- | --- | --- |
+| korean-biz-status | [npm](https://www.npmjs.com/package/korean-biz-status) | [GitHub](https://github.com/lead788/korean-biz-status) |
+| korean-realestate-registry | [npm](https://www.npmjs.com/package/korean-realestate-registry) | [GitHub](https://github.com/lead788/korean-realestate-registry) |
+
+## 링크
+
+- [개발가이드](https://apick.app/dev_guide/registry_corporate_search?utm_source=github&utm_medium=lib&utm_campaign=korean-corp-registry)
+- [에이픽](https://apick.app/?utm_source=github&utm_medium=lib&utm_campaign=korean-corp-registry)
+- 통합 SDK: [`apick-api`](https://www.npmjs.com/package/apick-api)
+
+## 라이선스
+
+MIT

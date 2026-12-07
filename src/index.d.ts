@@ -1,0 +1,69 @@
+export interface ApickOptions {
+	/** 에이픽 인증키. 생략하면 APICK_API_KEY 환경변수를 씁니다. */
+	apiKey?: string;
+	/** true 이면 요금이 차감되지 않는 고정 응답(/test)으로 호출합니다. */
+	test?: boolean;
+	baseUrl?: string;
+	timeoutMs?: number;
+}
+export interface PollOptions extends ApickOptions { intervalMs?: number; waitTimeoutMs?: number; format?: "pdf" | "json"; }
+export interface ApickResponse<T = Record<string, unknown>> {
+	data: T;
+	api: { success: boolean; cost: number; ms?: number; pl_id?: number };
+}
+export interface ApickPdfResult { status: number; contentType: "application/pdf"; buffer: Buffer; }
+export interface ApickWaiting { status: 202; waiting: true; retryAfter: number | null; data: unknown; api?: unknown; }
+export class ApickError extends Error {
+	status: number;
+	code: string | null;
+	response: unknown;
+}
+
+export interface SearchCorporateRegistryInput {
+	/** 법인등록번호 13자리입니다. 하이픈(`110111-0000001`)을 넣어도 숫자만 남겨 처리합니다. 숫자가 13자리가 아니면 실패합니다. 예: `1100000000001` */
+	corp_reg_no?: string;
+	/** 사업자등록번호 10자리입니다. `corp_reg_no`를 모를 때 씁니다. 하이픈은 지우고 읽으며 숫자가 10자리가 아니면 실패합니다. 예: `1230000000` */
+	biz_no?: string;
+	/** 법인 여러 곳을 한 번에 조회하는 배열입니다(최대 50건). 각 항목은 `{"corp_reg_no":"…"}` 또는 `{"biz_no":"…"}` 모양입니다. `items`를 보내면 단건 번호는 쓰지 않습니다. 응답은 `data.items[]`에 항목별 결과가 순서대로 옵니다. 과금은 항목 건수만큼(P × 건수) 차감됩니다. */
+	items?: object[];
+}
+/** 법인등기 검색 */
+export function searchCorporateRegistry(input: SearchCorporateRegistryInput, options?: ApickOptions): Promise<ApickResponse>;
+
+export interface RequestCorporateRegistryInput {
+	/** 법인등록번호 13자리입니다. 하이픈은 넣어도 지워집니다. */
+	corp_reg_no?: string;
+	/** 사업자등록번호 10자리입니다. `corp_reg_no`가 없을 때 씁니다. */
+	biz_no?: string;
+	/** 법인 검색 결과 행 번호(1~20)입니다. 기본 1. */
+	index?: number;
+	/** `view`(열람) | `issue`(발급). 기본 `view`. */
+	usage?: string;
+	/** 말소사항 포함 여부입니다. 기본 `true`. */
+	include_cancelled?: boolean;
+	/** 같은 요청을 두 번 발급·과금하지 않도록 막는 키(8~128자)입니다. 다시 보낼 때 같은 값을 쓰면 추가 과금 없이 기존 작업의 PDF를 돌려줍니다. 생략해도 같은 요청을 다시 보내면 기존 작업을 그대로 돌려주며, 새로 발급받으려면 새 키를 보내세요. `biz_no`로 접수할 때는 재전송을 자동으로 알아보지 못하므로 같은 키를 유지하는 것이 안전합니다. */
+	idempotency_key?: string;
+}
+/** 법인등기 열람·발급 접수 */
+export function requestCorporateRegistry(input: RequestCorporateRegistryInput, options?: ApickOptions): Promise<ApickResponse>;
+
+export interface GetRegistryResultInput {
+	/** 접수 응답의 job_id 입니다. */
+	job_id: string;
+	/** pdf(기본) 또는 json 입니다. */
+	format?: string;
+}
+/** 법인등기 결과 조회 */
+export function getRegistryResult(input: GetRegistryResultInput, options?: ApickOptions): Promise<ApickPdfResult | ApickWaiting | ApickResponse>;
+
+export function waitForResult(jobId: string, options?: PollOptions): Promise<ApickPdfResult | ApickResponse>;
+
+export interface ApickClient {
+	searchCorporateRegistry(input: SearchCorporateRegistryInput, options?: ApickOptions): Promise<ApickResponse>;
+	requestCorporateRegistry(input: RequestCorporateRegistryInput, options?: ApickOptions): Promise<ApickResponse>;
+	getRegistryResult(input: GetRegistryResultInput, options?: ApickOptions): Promise<ApickPdfResult | ApickWaiting | ApickResponse>;
+	waitForResult(jobId: string, options?: PollOptions): Promise<ApickPdfResult | ApickResponse>;
+}
+export function createClient(defaults?: ApickOptions): ApickClient;
+declare const main: typeof searchCorporateRegistry;
+export default main;
