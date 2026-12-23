@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.9
+
+- 등기 기록이 너무 많아 실패할 때 항목을 빼고 다시 접수하는 입력을 추가했습니다: `include_branches`·`include_managers`.
+- `overload_fallback` 의 기본 동작 설명을 바로잡았습니다. 기본은 실패 처리이며, `true` 를 보낸 경우에만 가능한 항목만 남겨 발급합니다.
+- FAQ 의 열람·발급 선택 방법을 `usage` 로 바로잡고 에이픽 상품 표를 갱신했습니다.
+- Added `include_branches` and `include_managers` to leave out items when a registry has too many records, and corrected the documented default of `overload_fallback`.
+- Corrected the FAQ (`usage` selects view or issue) and refreshed the product table.
+
 ## 1.0.8
 
 - README 의 에이픽 전체 상품 표를 최신 목록으로 갱신했습니다(경매 물건 권리분석 묶음·기업 공시 분석 등 새 상품 반영, 폐지 상품 제외).

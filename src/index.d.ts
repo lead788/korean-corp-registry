@@ -41,12 +41,18 @@ export interface RequestCorporateRegistryInput {
 	index?: number;
 	/** `view`(열람) | `issue`(발급). 기본 `view`. */
 	usage?: string;
-	/** 말소사항 포함 여부입니다. 기본 `true`. */
+	/** 말소사항 포함 여부입니다. 기본 `true`. `false`면 현재 유효한 사항만 발급합니다. */
 	include_cancelled?: boolean;
-	/** 지점/분사무소·지배인/대리인 데이터가 많은 법인에서 한쪽 항목만 선택해야 발급되는 경우, 가능한 항목만 선택해 자동 진행할지 여부입니다. 기본 `true`. `false`면 발급하지 않고 실패 사유를 돌려줍니다(포인트는 차감되지 않습니다). */
+	/** 지점/분사무소 포함 여부입니다. 기본 `true`. `false`면 빼고 발급합니다. */
+	include_branches?: boolean;
+	/** 지배인/대리인 포함 여부입니다. 기본 `true`. `false`면 빼고 발급합니다. `include_branches`와 함께 `false`로 보낼 수 있습니다. */
+	include_managers?: boolean;
+	/** 지점/분사무소·지배인/대리인 중 하나만 선택할 수 있는 법인에서, 가능한 항목만 남겨 자동으로 발급할지 여부입니다. 기본은 자동으로 빼지 않고 `REGISTRY_OVERLOADED`로 실패 처리하며, `true`를 보낸 경우에만 자동으로 진행합니다. */
 	overload_fallback?: boolean;
 	/** 같은 요청을 두 번 발급·과금하지 않도록 막는 키(8~128자)입니다. 다시 보낼 때 같은 값을 쓰면 추가 과금 없이 기존 작업의 PDF를 돌려줍니다. 생략해도 같은 요청을 다시 보내면 기존 작업을 그대로 돌려주며, 새로 발급받으려면 새 키를 보내세요. `biz_no`로 접수할 때는 재전송을 자동으로 알아보지 못하므로 같은 키를 유지하는 것이 안전합니다. */
 	idempotency_key?: string;
+	/** 같은 날 동일 조건 캐싱을 끄고 실제로 다시 발급받을지 여부입니다. 기본값은 `false`(캐싱 켜짐)입니다. 같은 날 캐시된 PDF가 아닌 새 발급본으로 다시 확인하려면 `true`를 반드시 보내세요. 정가로 청구됩니다. */
+	no_cache?: boolean;
 }
 /** 법인등기 열람·발급 접수 */
 export function requestCorporateRegistry(input: RequestCorporateRegistryInput, options?: ApickOptions): Promise<ApickResponse>;
