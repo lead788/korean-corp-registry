@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.10
+
+- 법인등기 검색에 상호 검색을 추가했습니다: `corp_name`(상호)·`registry_office`(관할 등기소, 생략하면 전국). 번호로 찾는 기존 호출은 그대로 동작합니다.
+- 상호 검색 응답의 `data.same_name_total`·`data.same_name_active` 로 같은 상호로 등기된 기록 수와 그중 살아 있는 등기 수를 확인할 수 있습니다.
+- Corporate registry search now accepts `corp_name` with an optional `registry_office`, and returns `data.same_name_total`/`data.same_name_active`. Existing calls keep working.
+
 ## 1.0.9
 
 - 등기 기록이 너무 많아 실패할 때 항목을 빼고 다시 접수하는 입력을 추가했습니다: `include_branches`·`include_managers`.
