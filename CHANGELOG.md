@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.11
+
+- README 를 한국어·영어 병기로 개편: 개요, 사용법, 함수별 입력값(영문 설명 포함), 응답 샘플(개인정보·키 가림), 응답 필드, 오류, FAQ.
+- README now bilingual (Korean/English): overview, usage, per-function inputs with English descriptions, masked sample responses, response fields, errors and FAQ.
+
 ## 1.0.10
 
 - 법인등기 검색에 상호 검색을 추가했습니다: `corp_name`(상호)·`registry_office`(관할 등기소, 생략하면 전국). 번호로 찾는 기존 호출은 그대로 동작합니다.
